@@ -67,12 +67,15 @@ Protocol (≈ 10 minutes, on the deployed site, participant's own phone):
 
 | ID | Check | Method | Result |
 |---|---|---|---|
-| D-01 | Site opens via `https://` and HTTP redirects to HTTPS | browser + `curl -I` | recorded in `docs/evidence/deployed-checks.md` |
-| D-02 | All 7 pages and all assets load (no 404 in console) | browser network panel | 〃 |
-| D-03 | Every language on every page, Kazakh letters render | browser, `?lang=kk/ru/it` | 〃 |
-| D-04 | Unknown URL → custom 404 page | open `/no-such-page` | 〃 |
-| D-05 | Mobile layout on a real phone | author's phone | 〃 |
-| D-06 | Security headers / CSP present and no CSP violations in console | `curl -I`, console | 〃 |
+| D-01 | Site opens via `https://` and HTTP redirects to HTTPS | Chrome: `http://…/education.html` → `https://…/education.html` | **PASS** |
+| D-02 | All 7 pages and all assets load | in-page `fetch` of every page/asset on the live site | **PASS** (all 200) |
+| D-03 | Every language on every page, Kazakh letters render | 6 pages × 4 languages via `?lang=` (headless Chrome on the live URL) | **PASS** (24/24) |
+| D-04 | Unknown URL → custom 404 page | `/no-such-page`, `/deep/no/such/page.html` | **PASS** (HTTP 404 + translated page) |
+| D-05 | Mobile layout (375 px) in the hosted environment | 24 page/language combinations | **PASS after DEF-10** fix and redeploy |
+| D-06 | Security headers / CSP delivered, no CSP violations | response headers + console | **PASS** (HSTS stripped by the host's proxy — documented limitation) |
+| D-07 | Safari and a real phone | manual, by the author | see launch evidence screenshots |
+
+Details: `docs/evidence/deployed-checks.md`.
 
 ## 5. Security and dependability review
 

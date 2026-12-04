@@ -6,3 +6,5 @@ submission/*.zip
 .claude/
 tests/private-values.local.txt
 submission/
+docs/report/ai-evidence.html
+docs/report/report.html

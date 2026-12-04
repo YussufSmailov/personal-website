@@ -34,7 +34,7 @@ const php = firstUser((x) => x.trim() === "do not use the php");
 const ans2 = firstUser((x) => x.includes("нам не нужен бэкенд"));
 const forcePush = firstUser((x) => x.includes("force-push") && x.includes("answered"));
 const end = rows[rows.length - 1].ts + "Z";
-const codeAgent = agentPrompt("Agentic code review");
+const codeAgent = agentPrompt("You are a senior front-end reviewer");
 const trAgent = agentPrompt("You are a professional translator");
 
 const EX = [
@@ -84,7 +84,7 @@ const body = EX.map((e, i) => `
 <p class="meta">Prompt by: ${esc(e.promptBy)} · Tool: Claude Code desktop app · Model: Claude Opus 5.5 (claude-opus-5-5) · Date: 4 December 2026, ${t(e.ts.endsWith("Z") ? e.ts : e.ts + "Z")}</p>
 <div class="box prompt"><span class="lbl">Exact prompt</span><pre>${esc(e.prompt)}</pre></div>
 <div class="box resp"><span class="lbl">Complete response (verbatim from the session log${e.resp ? "; messages and every tool action in order — file contents are preserved in the Git commits" : ""})</span>
-${e.respText ? `<pre>${esc(e.respText)}</pre>` : responseBlock(e.resp)}</div>
+${e.respText ? `<pre>${esc(e.respText)}</pre>` : responseBlock(e.resp.filter((r) => r.text !== e.prompt))}</div>
 <div class="box eval"><span class="lbl">My evaluation</span>${e.eval}</div>`).join("\n");
 
 writeFileSync(outPath, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>03 AI Evidence — Smailov Yussuf — TSIS #01</title><style>${css}</style></head><body>

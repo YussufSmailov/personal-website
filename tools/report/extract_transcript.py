@@ -3,7 +3,7 @@ src, out = sys.argv[1], sys.argv[2]
 rows = []
 def short(inp, name):
     if not isinstance(inp, dict): return str(inp)[:200]
-    for k in ("file_path","command","description","query","url","prompt","action","items","questions"):
+    for k in ("file_path","command","prompt","description","query","url","action","items","questions"):
         if k in inp:
             v = inp[k]
             if k == "questions": return " | ".join(q["question"] for q in v)
