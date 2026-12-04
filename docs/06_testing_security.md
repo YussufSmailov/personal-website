@@ -45,7 +45,7 @@ Automated suite: `tests/run-tests.mjs` (Puppeteer-core driving Google Chrome, ax
 | M-02 | Read-through of Kazakh, Russian, Italian texts by an independent AI translation reviewer | 14 must-fix items found and fixed (see `07_ai_workflow_review.md`) |
 | M-03 | Content truthfulness check against the author's brief | PASS after review items R-3, R-4 |
 | M-04 | Keyboard-only walk-through (Tab, Enter, Escape) on desktop and mobile widths | PASS after DEF-03 |
-| M-05 | Safari (macOS) rendering of home page and Kazakh text | see report screenshot |
+| M-05 | Safari (macOS) and a real phone: home page and Kazakh text on the deployed site | performed by the author (D-07); screenshots in the launch evidence |
 
 ## 3. Manual user testing with another person
 

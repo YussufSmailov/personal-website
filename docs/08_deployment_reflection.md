@@ -8,7 +8,7 @@
 | Upload method | InfinityFree File Manager → `htdocs/` (contents of `site/`, including `.htaccess`) |
 | HTTPS | Free SSL certificate issued through the InfinityFree dashboard ("SSL Certificates"); `.htaccess` redirects HTTP → HTTPS |
 | Release | Git tag **`v1.0.0`**, archived as `02_Source.zip`; final commit identifier in `04_Demo.txt` |
-| Launch date | see `04_Demo.txt` |
+| Launch date | 4 December 2026 (first deployment), redeployed the same day with fix DEF-10 |
 | Repository | https://github.com/YussufSmailov/personal-website |
 
 Deployment steps: `npm run build` → `npm run check:i18n` → `npm test` (20/20) → zip `site/` → upload and extract in `htdocs` → request SSL certificate → run deployed checks D-01…D-06 (`docs/evidence/deployed-checks.md`) → tag release.
