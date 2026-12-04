@@ -1,0 +1,29 @@
+# Automated test results
+
+- Target: http://127.0.0.1:8080
+- Date: 2026-12-04T17:15:54.887Z
+- Browser: Google Chrome (headless, Puppeteer-core)
+- Result: **20 / 20 passed**
+
+| ID | Test | Covers | Result | Evidence |
+|---|---|---|---|---|
+| TC-01 | Navigation: every main page loads (200) and header links reach all pages with aria-current on the current one | FR-01, FR-02, AC-03 | PASS | 6 pages × 6 nav links = 36 links OK, 0 JS errors |
+| TC-02 | Language switching on every page: EN → ҚАЗ → РУС → ITA → EN changes text, <title>, meta description and html[lang] | FR-03, FR-05, AC-01 | PASS | 6 pages × 4 languages; 960 text nodes verified |
+| TC-03 | Language choice persists across pages and reload (localStorage) and internal links carry ?lang= | FR-04, AC-02 | PASS | projects.html opened without ?lang shows "Доказательства того, что я умею создавать" |
+| TC-04 | Language can be set by URL (?lang=kk / it) and Kazakh/Cyrillic letters render with UTF-8 | FR-04, NFR-08 | PASS | kk h1 "Мен оқитын және өсетін орын", charset UTF-8, Kazakh glyphs available in both fonts; it h1 "Due strade che voglio percorrere insieme" |
+| TC-05 | Responsive layout: no horizontal scroll on any page at 320, 375, 768, 1024, 1440 and 1920 px (EN and KK) | NFR-01, AC-06 | PASS | 72 page/width combinations without overflow |
+| TC-06 | Mobile menu (375 px): button toggles aria-expanded, menu shows nav + language switch, Escape closes and returns focus | NFR-02, AC-06 | PASS | opened (focus on "Басты бет"), switched to ITA inside menu (2 taps), Escape closed and focus returned |
+| TC-07 | Links: every internal href/asset returns 200; external links use target=_blank + rel=noopener noreferrer + sr-only notice | FR-08, FR-10, AC-08, DoD | PASS | 11 unique internal URLs/assets OK; 10 external links safe |
+| TC-08 | Accessibility: axe-core (WCAG 2.1 A/AA) finds 0 critical/serious violations on all pages, EN + KK, light + dark | NFR-03, AC-09 | PASS | 28 page/lang/theme runs; serious+critical: 0; minor/moderate: 0 (see axe-report.json) |
+| TC-09 | Keyboard: first Tab focuses the skip link; Enter moves focus to <main>; all controls are reachable with visible focus | NFR-03, AC-09 | PASS | skip link OK; 21 consecutive focus stops all show a focus ring |
+| TC-10 | Reduced motion: with prefers-reduced-motion all reveal content is visible immediately and the role text does not type | NFR-03, AC-10 | PASS | 0 hidden elements; static role "ҚБТУ-дағы «Ақпараттық жүйелер» студентімін" |
+| TC-11 | Theme toggle: switches light/dark, updates aria-pressed and persists on another page | FR-12, AC-12 | PASS | dark theme (body rgb(245, 240, 230)) persisted to contact.html |
+| TC-12 | 404 page: renders translated content and a working link home (server ErrorDocument checked on the deployed site) | FR-13, AC-04 | PASS | "Эта страница в офсайде" → http://127.0.0.1:8080/index.html?lang=ru |
+| TC-13 | Error handling: if a dictionary fails to load, the page stays visible in English without JS errors | NFR-07, graceful failure | PASS | fallback to English: "Where I learn and grow" |
+| TC-14 | Error handling: with localStorage blocked (private mode) the site still works and ?lang= still switches language | NFR-07, FR-04 | PASS | it → kk switching works, 0 JS errors |
+| TC-15 | Privacy: no date of birth, GPA, phone number, personal email or professor name in the published site | NFR-04, AC-11 | PASS | 16 files scanned, 0 matches |
+| TC-16 | Security: no secrets in the repository; no inline scripts/styles (CSP-compatible); .htaccess forces HTTPS and sets CSP | NFR-05 | PASS | 41 tracked files scanned; 0 secrets; 0 inline scripts/styles/handlers |
+| TC-17 | HTML validation (html-validate, recommended rules) reports 0 errors | NFR-07 | PASS | 0 errors, 0 warnings |
+| TC-18 | Translation completeness: every key present and non-empty in kk, ru, it | FR-05, T5 | PASS | English source: 275 keys from site/*.html / [kk] 275 keys — missing 0, extra 0, identical-to-English 0, empty 0 / [ru] 275 keys — missing 0, extra 0, identical-to-English 0, empty 0 / [it] 275 keys — missing 0, extra 0, identical-to-English 0, empty 0 |
+| TC-19 | Performance: page weight (excluding web fonts) < 300 KB and DOMContentLoaded < 1.5 s locally | NFR-06 | PASS | index.html: 91 KB (+fonts 237 KB), DCL 36 ms; education.html: 86 KB (+fonts 169 KB), DCL 37 ms; experience.html: 89 KB (+fonts 169 KB), DCL 37 ms; projects.html: 85 KB (+fonts 186 KB), DCL 38 ms; future.html: 84 KB (+fonts 169 KB), DCL 38 ms; contact.html: 82 KB (+fonts 169 KB), DCL 42 ms |
+| TC-20 | No JavaScript: site still shows complete English content and working navigation | NFR-08, progressive enhancement | PASS | h1 "Where I learn and grow", content visible, 6 nav links |

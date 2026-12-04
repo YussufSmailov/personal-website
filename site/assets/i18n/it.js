@@ -193,7 +193,6 @@ window.I18N.it = {
   "prj.title": "Le prove di ciò che so costruire",
   "prj.lead": "Progetti di studio dei miei corsi al KBTU e le competenze che ci stanno dietro. I link sono condivisi solo dove il lavoro è pubblico e sicuro da pubblicare.",
   "prj.listTitle": "Progetti selezionati",
-  "prj.tech": "Tecnologie",
   "prj.p1Tag": "Software Engineering · 2026",
   "prj.p1Title": "Questo sito personale",
   "prj.p1Text": "Un sito in quattro lingue (inglese, kazako, russo, italiano) realizzato con un processo di vibe-coding documentato: requisiti, UML, implementazione assistita dall'IA, oltre 20 test eseguiti, revisione del codice con un agente e pubblicazione su InfinityFree.",

@@ -67,7 +67,7 @@ img, svg { max-width: 100%; display: block; }
 a { color: inherit; text-decoration-color: var(--gold-bright); text-underline-offset: 3px; }
 a:hover { color: var(--sky); }
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 8px; }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; margin: 0 0 .6em; letter-spacing: -0.02em; font-weight: 600; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; margin: 0 0 .6em; letter-spacing: -0.02em; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
 h1 { font-size: clamp(2.4rem, 6.4vw, 5.2rem); font-weight: 700; }
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
 h3 { font-size: clamp(1.05rem, 1.6vw, 1.25rem); letter-spacing: -0.01em; }
@@ -223,7 +223,7 @@ section { position: relative; }
 
 /* Page hero (inner pages) */
 .page-hero { padding: clamp(56px, 9vw, 120px) 0 clamp(32px, 5vw, 56px); position: relative; }
-.page-hero h1 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); max-width: 16ch; }
+.page-hero h1 { font-size: clamp(1.9rem, 5.4vw, 4.2rem); max-width: 16ch; }
 .page-hero .lead { margin-top: 8px; }
 .page-hero__num {
   position: absolute; right: 0; top: 50%; transform: translateY(-50%); font: 800 clamp(6rem, 18vw, 15rem)/1 var(--font-display);
@@ -275,7 +275,7 @@ section { position: relative; }
 .stat { padding: clamp(20px, 3vw, 34px); border-right: 1px solid var(--line); }
 .stat:last-child { border-right: 0; }
 .stat__num { font: 700 clamp(2rem, 4vw, 3.1rem)/1 var(--font-display); letter-spacing: -0.03em; }
-.stat__num .plus { color: var(--gold-bright); }
+.stat__num .plus { color: var(--gold); }
 .stat__label { margin-top: 10px; color: var(--muted); font-size: .92rem; line-height: 1.4; }
 
 /* About split */
@@ -418,7 +418,8 @@ main, .site-header nav { transition: opacity .25s ease; }
     max-height: calc(100svh - var(--header-h)); overflow-y: auto;
     transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .25s ease, transform .25s ease, visibility .25s;
   }
-  .nav-wrap.is-open { transform: none; opacity: 1; visibility: visible; }
+  /* visibility flips instantly on open so focus can move into the menu at once */
+  .nav-wrap.is-open { transform: none; opacity: 1; visibility: visible; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
   .nav-list { flex-direction: column; gap: 2px; }
   .nav-list a { padding: 14px 16px; border-radius: 14px; font-size: 1.05rem; }
   .header-tools { justify-content: space-between; }

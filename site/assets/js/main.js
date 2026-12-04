@@ -146,7 +146,10 @@
         var open = toggle.getAttribute("aria-expanded") === "true";
         toggle.setAttribute("aria-expanded", String(!open));
         nav.classList.toggle("is-open", !open);
-        if (!open) { var first = nav.querySelector("a"); first && first.focus(); }
+        if (!open) {
+          // Wait one frame so the menu is visible before moving focus into it.
+          window.requestAnimationFrame(function () { var first = nav.querySelector("a"); first && first.focus(); });
+        }
       });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && nav.classList.contains("is-open")) closeMenu(true);
