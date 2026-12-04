@@ -43,7 +43,7 @@ Every page = **shared layout** (skip link → sticky header with nav, language s
 - Header navigation with the six main pages on every page; the current page has `aria-current="page"` (styled as a dark pill).
 - Below 860 px the navigation and language switcher collapse into a menu button (`aria-expanded`, `aria-controls`, closes on Escape / link click / resize).
 - Footer repeats all page links plus GitHub and the privacy statement.
-- Unknown URLs → `.htaccess` `ErrorDocument 404 /404.html` (with `<base href="/">` so assets load at any depth).
+- Unknown URLs → `.htaccess` `ErrorDocument 404 /404.html`; the 404 page uses root-absolute links and `boot.js` resolves dictionaries relative to itself, so it works at any depth (an earlier `<base href="/">` broke the skip link — review R-5).
 
 ## 4. Language-switching mechanism
 

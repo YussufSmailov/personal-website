@@ -21,7 +21,7 @@ classDiagram
   class Dictionary {
     <<data>>
     +lang: string
-    +entries: Map~key, text~
+    +entries: Map
   }
   class Header {
     +initHeader()
@@ -42,5 +42,5 @@ classDiagram
   I18nEngine --> Dictionary : reads 0..3
   I18nEngine ..> Boot : uses loadDict
   Header --> I18nEngine : language buttons call setLanguage
-  I18nEngine --> Announcer : "ui.langChanged"
-  Motion ..> I18nEngine : listens to ys:lang event
+  I18nEngine --> Announcer : announces language change
+  Motion ..> I18nEngine : listens to language event

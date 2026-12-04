@@ -232,7 +232,7 @@ section { position: relative; }
 
 /* 5. Page sections --------------------------------------------------------- */
 /* Home hero */
-.hero { min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; padding: 40px 0 72px; }
+.hero { min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; padding: 40px 0 72px; overflow: hidden; overflow: clip; } /* the rotating ring's corners must not create horizontal scroll (DEF-10) */
 .hero-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero h1 { margin-bottom: .25em; }
 .hero h1 .line { display: block; }

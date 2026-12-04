@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 const PAGES = [
   { file: "index.html", id: "home", title: "Yussuf Smailov — Information Systems student & tutor", desc: "Personal website of Yussuf Smailov: third-year Information Systems student at KBTU, History of Kazakhstan tutor and future Software / AI engineer." },

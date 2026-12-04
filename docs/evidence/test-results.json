@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8080",
-  "date": "2026-12-04T17:25:30.969Z",
+  "date": "2026-12-04T17:47:34.528Z",
   "pass": 20,
   "total": 20,
   "results": [
@@ -10,7 +10,7 @@
       "covers": "FR-01, FR-02, AC-03",
       "status": "PASS",
       "detail": "6 pages × 6 nav links = 36 links OK, 0 JS errors",
-      "ms": 5905
+      "ms": 5787
     },
     {
       "id": "TC-02",
@@ -18,7 +18,7 @@
       "covers": "FR-03, FR-05, AC-01",
       "status": "PASS",
       "detail": "6 pages × 4 languages; 968 text nodes verified",
-      "ms": 8399
+      "ms": 8392
     },
     {
       "id": "TC-03",
@@ -26,7 +26,7 @@
       "covers": "FR-04, AC-02",
       "status": "PASS",
       "detail": "projects.html opened without ?lang shows \"Доказательства того, что я умею создавать\"",
-      "ms": 1874
+      "ms": 1880
     },
     {
       "id": "TC-04",
@@ -34,7 +34,7 @@
       "covers": "FR-04, NFR-08",
       "status": "PASS",
       "detail": "kk h1 \"Мен оқитын және өсетін орын\", charset UTF-8, Kazakh glyphs available in both fonts; it h1 \"Due strade che voglio percorrere contemporaneamente\"",
-      "ms": 1259
+      "ms": 1261
     },
     {
       "id": "TC-05",
@@ -42,7 +42,7 @@
       "covers": "NFR-01, AC-06",
       "status": "PASS",
       "detail": "72 page/width combinations without overflow",
-      "ms": 44206
+      "ms": 44280
     },
     {
       "id": "TC-06",
@@ -50,7 +50,7 @@
       "covers": "NFR-02, AC-06",
       "status": "PASS",
       "detail": "opened (focus on \"Басты бет\"), switched to ITA inside menu (2 taps), Escape closed and focus returned",
-      "ms": 1541
+      "ms": 1529
     },
     {
       "id": "TC-07",
@@ -58,7 +58,7 @@
       "covers": "FR-08, FR-10, AC-08, DoD",
       "status": "PASS",
       "detail": "20 unique internal URLs/assets OK; 10 external links safe",
-      "ms": 4777
+      "ms": 4802
     },
     {
       "id": "TC-08",
@@ -66,7 +66,7 @@
       "covers": "NFR-03, AC-09",
       "status": "PASS",
       "detail": "28 page/lang/theme runs; serious+critical: 0; minor/moderate: 0 (see axe-report.json)",
-      "ms": 59143
+      "ms": 55032
     },
     {
       "id": "TC-09",
@@ -74,7 +74,7 @@
       "covers": "NFR-03, AC-09",
       "status": "PASS",
       "detail": "skip link OK; 21 consecutive focus stops all show a focus ring",
-      "ms": 2790
+      "ms": 2680
     },
     {
       "id": "TC-10",
@@ -82,7 +82,7 @@
       "covers": "NFR-03, AC-10",
       "status": "PASS",
       "detail": "0 hidden elements; static role \"ҚБТУ-дағы «Ақпараттық жүйелер» студентімін\"",
-      "ms": 2240
+      "ms": 2241
     },
     {
       "id": "TC-11",
@@ -98,7 +98,7 @@
       "covers": "FR-13, AC-04",
       "status": "PASS",
       "detail": "\"Эта страница в офсайде\" → http://127.0.0.1:8080/index.html?lang=ru",
-      "ms": 1033
+      "ms": 1034
     },
     {
       "id": "TC-13",
@@ -106,7 +106,7 @@
       "covers": "NFR-07, graceful failure",
       "status": "PASS",
       "detail": "fallback to English: \"Where I learn and grow\"",
-      "ms": 2436
+      "ms": 2433
     },
     {
       "id": "TC-14",
@@ -114,14 +114,14 @@
       "covers": "NFR-07, FR-04",
       "status": "PASS",
       "detail": "it → kk switching works, 0 JS errors",
-      "ms": 681
+      "ms": 725
     },
     {
       "id": "TC-15",
       "name": "Privacy: no date of birth, GPA, phone number, personal email or professor name in the published site or the public repository",
       "covers": "NFR-04, AC-11",
       "status": "PASS",
-      "detail": "16 site files + 48 tracked repo files scanned against 3 patterns and 11 private values: 0 matches",
+      "detail": "16 site files + 50 tracked repo files scanned against 3 patterns and 11 private values: 0 matches",
       "ms": 30
     },
     {
@@ -129,7 +129,7 @@
       "name": "Security: no secrets in the repository; no inline scripts/styles (CSP-compatible); .htaccess forces HTTPS and sets CSP",
       "covers": "NFR-05",
       "status": "PASS",
-      "detail": "64 tracked files scanned; 0 secrets; 0 inline scripts/styles/handlers",
+      "detail": "66 tracked files scanned; 0 secrets; 0 inline scripts/styles/handlers",
       "ms": 11
     },
     {
@@ -138,7 +138,7 @@
       "covers": "NFR-07",
       "status": "PASS",
       "detail": "0 errors, 0 warnings",
-      "ms": 537
+      "ms": 536
     },
     {
       "id": "TC-18",
@@ -153,8 +153,8 @@
       "name": "Performance: page weight (excluding web fonts) < 300 KB and DOMContentLoaded < 1.5 s locally",
       "covers": "NFR-06",
       "status": "PASS",
-      "detail": "index.html: 93 KB (+fonts 206 KB), DCL 51 ms; education.html: 87 KB (+fonts 142 KB), DCL 39 ms; experience.html: 90 KB (+fonts 142 KB), DCL 22 ms; projects.html: 86 KB (+fonts 156 KB), DCL 23 ms; future.html: 85 KB (+fonts 142 KB), DCL 38 ms; contact.html: 83 KB (+fonts 142 KB), DCL 33 ms",
-      "ms": 3729
+      "detail": "index.html: 93 KB (+fonts 237 KB), DCL 37 ms; education.html: 87 KB (+fonts 169 KB), DCL 37 ms; experience.html: 90 KB (+fonts 169 KB), DCL 38 ms; projects.html: 86 KB (+fonts 186 KB), DCL 33 ms; future.html: 85 KB (+fonts 169 KB), DCL 36 ms; contact.html: 83 KB (+fonts 169 KB), DCL 32 ms",
+      "ms": 3720
     },
     {
       "id": "TC-20",
@@ -162,7 +162,7 @@
       "covers": "NFR-08, progressive enhancement",
       "status": "PASS",
       "detail": "h1 \"Where I learn and grow\", content visible, 6 nav links",
-      "ms": 589
+      "ms": 599
     }
   ]
 }

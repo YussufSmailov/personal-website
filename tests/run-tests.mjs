@@ -133,6 +133,8 @@ await test("TC-05", "Responsive layout: no horizontal scroll on any page at 320,
   const bad = [];
   for (const p of PAGES) for (const lang of ["en", "kk"]) for (const w of widths) {
     const page = await open(`${p}?lang=${lang}`, { width: w, height: 800 });
+    // Measure after animations have run for a while (DEF-10: a rotating element overflowed only after rotating).
+    await page.evaluate(() => document.getAnimations().forEach((a) => { a.currentTime = 7500; }));
     const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
     if (o.sw > o.cw) bad.push(`${p}/${lang}@${w}: ${o.sw}>${o.cw}`);
     await page.close();
@@ -362,12 +364,13 @@ await browser.close();
 
 // ---------------------------------------------------------------- report
 mkdirSync(join(ROOT, "docs/evidence"), { recursive: true });
+const mdEsc = (x) => x.replace(/\|/g, "/").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const pass = results.filter((r) => r.status === "PASS").length;
 const stamp = new Date().toISOString();
 writeFileSync(join(ROOT, "docs/evidence/test-results.json"), JSON.stringify({ base: BASE, date: stamp, pass, total: results.length, results }, null, 2));
 const md = [`# Automated test results`, ``, `- Target: ${BASE}`, `- Date: ${stamp}`, `- Browser: Google Chrome (headless, Puppeteer-core)`, `- Result: **${pass} / ${results.length} passed**`, ``,
   `| ID | Test | Covers | Result | Evidence |`, `|---|---|---|---|---|`,
-  ...results.map((r) => `| ${r.id} | ${r.name} | ${r.covers} | ${r.status} | ${String(r.detail).replace(/\|/g, "/").replace(/\n/g, " ").slice(0, 400)} |`)].join("\n");
+  ...results.map((r) => `| ${r.id} | ${mdEsc(r.name)} | ${r.covers} | ${r.status} | ${mdEsc(String(r.detail).replace(/\n/g, " ").slice(0, 400))} |`)].join("\n");
 writeFileSync(join(ROOT, "docs/evidence/test-results.md"), md + "\n");
 console.log(`\n${pass}/${results.length} passed`);
 process.exit(pass === results.length ? 0 : 1);

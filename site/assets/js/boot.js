@@ -50,7 +50,7 @@
     return new Promise(function (resolve) {
       if (code === "en" || window.I18N[code]) { resolve(true); return; }
       var s = document.createElement("script");
-      s.src = i18nBase + code + ".js?v=1.0.0";
+      s.src = i18nBase + code + ".js?v=1.0.1";
       s.async = false;
       s.onload = function () { resolve(!!window.I18N[code]); };
       s.onerror = function () { resolve(false); };
