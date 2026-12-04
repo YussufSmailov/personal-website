@@ -1,0 +1,36 @@
+# Apache / InfinityFree configuration — static site, no server-side code.
+# 1. HTTPS only ----------------------------------------------------------
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Errors and directory listing ---------------------------------------
+ErrorDocument 404 /404.html
+Options -Indexes
+DirectoryIndex index.html
+
+# 3. Never serve hidden or internal files --------------------------------
+<FilesMatch "(^\.|\.(md|log|bak|sh|mjs|json)$)">
+  Require all denied
+</FilesMatch>
+
+# 4. Security headers ---------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+</IfModule>
+
+# 5. Caching and encoding ------------------------------------------------
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
