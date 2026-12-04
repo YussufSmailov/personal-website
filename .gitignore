@@ -4,3 +4,5 @@ node_modules/
 .claude/settings.local.json
 submission/*.zip
 .claude/
+tests/private-values.local.txt
+submission/

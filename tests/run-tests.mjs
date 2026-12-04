@@ -15,6 +15,11 @@ const PAGES = ["index.html", "education.html", "experience.html", "projects.html
 const LANGS = ["en", "kk", "ru", "it"];
 const AXE = readFileSync(join(ROOT, "node_modules/axe-core/axe.min.js"), "utf8");
 const results = [];
+/** Private strings that must never be published; listed one per line in the untracked file tests/private-values.local.txt. */
+function privateValues() {
+  try { return readFileSync(join(ROOT, "tests/private-values.local.txt"), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")); }
+  catch { return []; }
+}
 
 async function test(id, name, covers, fn) {
   const t0 = Date.now();
@@ -275,15 +280,21 @@ await test("TC-14", "Error handling: with localStorage blocked (private mode) th
   return `it → kk switching works, 0 JS errors`;
 });
 
-await test("TC-15", "Privacy: no date of birth, GPA, phone number, personal email or professor name in the published site", "NFR-04, AC-11", async () => {
+await test("TC-15", "Privacy: no date of birth, GPA, phone number, personal email or professor name in the published site or the public repository", "NFR-04, AC-11", async () => {
+  const strip = (t) => t.replace(/\sd="[^"]*"/g, ""); /* ignore SVG path data */
+  const hits = [];
+  // (a) generic patterns on the published site
   const files = [];
   const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((f) => f.isDirectory() ? walk(join(d, f.name)) : files.push(join(d, f.name)));
   walk(join(ROOT, "site"));
   const patterns = [/\bGPA\b/i, /\+?7\s?\(?7\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/, /[A-Za-z0-9._%+-]+@(gmail|mail|yandex|outlook|icloud)\./i];
-  const hits = [];
-  for (const f of files) { const s = readFileSync(f, "utf8").replace(/\sd="[^"]*"/g, ""); /* ignore SVG path data */ patterns.forEach((re) => { if (re.test(s)) hits.push(`${f.replace(ROOT, "")}: ${re}`); }); }
+  for (const f of files) { const s = strip(readFileSync(f, "utf8")); patterns.forEach((re) => { if (re.test(s)) hits.push(`${f.replace(ROOT, "")}: ${re}`); }); }
+  // (b) the author's real private values (kept only in an untracked local file) on every tracked file
+  const values = privateValues();
+  const tracked = execSync("git ls-files", { cwd: ROOT }).toString().trim().split("\n").filter((f) => !/package-lock|\.(png|jpg|pdf)$/.test(f));
+  for (const f of tracked) { let s; try { s = strip(readFileSync(join(ROOT, f), "utf8")); } catch { continue; } values.forEach((v) => { if (s.toLowerCase().includes(v.toLowerCase())) hits.push(`${f}: <private value>`); }); }
   assert(hits.length === 0, hits.join("; "));
-  return `${files.length} files scanned, 0 matches`;
+  return `${files.length} site files + ${tracked.length} tracked repo files scanned against ${patterns.length} patterns and ${values.length} private values: 0 matches`;
 });
 
 await test("TC-16", "Security: no secrets in the repository; no inline scripts/styles (CSP-compatible); .htaccess forces HTTPS and sets CSP", "NFR-05", async () => {
