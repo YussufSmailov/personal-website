@@ -42,7 +42,6 @@ function head(p) {
 <html lang="en" class="no-js" data-theme="light">
 <head>
   <meta charset="utf-8">
-  ${p.id === "404" ? '<base href="/">' : ""}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.${p.id}.title">${p.title}</title>
   <meta name="description" content="${p.desc}" data-i18n-attr="content:meta.${p.id}.desc">
@@ -140,7 +139,9 @@ ${links}
 
 for (const p of PAGES) {
   const src = readFileSync(join(ROOT, "src/pages", p.file), "utf8").trim();
-  const html = `${head(p)}\n${header(p)}\n  <main id="main" tabindex="-1">\n${src}\n  </main>\n${footer()}`;
+  let html = `${head(p)}\n${header(p)}\n  <main id="main" tabindex="-1">\n${src}\n  </main>\n${footer()}`;
+  // The 404 page can be served at any depth (/a/b/c), so its own links and assets must be root-absolute.
+  if (p.id === "404") html = html.replace(/(href|src)="(?!https?:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
   writeFileSync(join(ROOT, "site", p.file), html);
   console.log("built", p.file);
 }

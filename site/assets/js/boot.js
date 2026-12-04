@@ -43,11 +43,14 @@
 
   // 3) Dictionary: English lives in the HTML itself; other languages are loaded.
   window.I18N = window.I18N || {};
+  // Resolve dictionaries relative to this script, so pages served at any depth (404) still find them.
+  var me = document.currentScript && document.currentScript.src;
+  var i18nBase = me ? me.replace(/js\/boot\.js.*$/, "i18n/") : "assets/i18n/";
   window.__YS_loadDict = function (code) {
     return new Promise(function (resolve) {
       if (code === "en" || window.I18N[code]) { resolve(true); return; }
       var s = document.createElement("script");
-      s.src = "assets/i18n/" + code + ".js?v=1.0.0";
+      s.src = i18nBase + code + ".js?v=1.0.0";
       s.async = false;
       s.onload = function () { resolve(!!window.I18N[code]); };
       s.onerror = function () { resolve(false); };

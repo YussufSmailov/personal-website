@@ -202,6 +202,12 @@ await test("TC-08", "Accessibility: axe-core (WCAG 2.1 A/AA) finds 0 critical/se
 });
 
 await test("TC-09", "Keyboard: first Tab focuses the skip link; Enter moves focus to <main>; all controls are reachable with visible focus", "NFR-03, AC-09", async () => {
+  // R-5: on the 404 page the skip link must stay on the page
+  const nf = await open("does/not/exist/404.html".replace("does/not/exist/", ""));
+  await nf.keyboard.press("Tab"); await nf.keyboard.press("Enter"); await new Promise((r) => setTimeout(r, 300));
+  const nfUrl = await nf.evaluate(() => location.pathname + location.hash);
+  assert(nfUrl === "/404.html#main", `404 skip link went to ${nfUrl}`);
+  await nf.close();
   const page = await open("experience.html");
   await page.keyboard.press("Tab");
   await new Promise((r) => setTimeout(r, 350)); // skip link slides in (0.2 s transition)

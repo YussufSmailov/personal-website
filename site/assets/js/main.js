@@ -1,6 +1,6 @@
 /*
  * main.js — shared behaviour for every page.
- *  - i18n: swaps text marked with data-i18n / data-i18n-html / data-i18n-attr
+ *  - i18n: swaps text marked with data-i18n / data-i18n-attr (textContent only, no innerHTML)
  *  - header: mobile menu, sticky shadow, theme toggle, language switcher
  *  - motion: reveal-on-scroll, counters, rotating roles (reduced-motion aware)
  * English is the source language and is read from the HTML itself.
@@ -12,7 +12,7 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var currentLang = window.__YS_LANG || "en";
-  var originals = { text: new Map(), html: new Map(), attr: new Map() };
+  var originals = { text: new Map(), attr: new Map() };
 
   function safeSet(key, value) {
     try { window.localStorage.setItem(key, value); } catch (e) { /* ignore */ }
@@ -22,9 +22,6 @@
   function captureOriginals() {
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       originals.text.set(el, el.textContent);
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-      originals.html.set(el, el.innerHTML);
     });
     document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
       var map = {};
@@ -64,12 +61,6 @@
       var v = lookup(el.getAttribute("data-i18n"));
       el.textContent = v !== null ? v : orig;
     });
-    // data-i18n-html is only used for strings written by the site author
-    // (dictionaries are static files in this repository, never user input).
-    originals.html.forEach(function (orig, el) {
-      var v = lookup(el.getAttribute("data-i18n-html"));
-      el.innerHTML = v !== null ? v : orig;
-    });
     originals.attr.forEach(function (origMap, el) {
       parseAttrSpec(el.getAttribute("data-i18n-attr")).forEach(function (pair) {
         var v = lookup(pair[1]);
@@ -88,7 +79,7 @@
   function updateInternalLinks() {
     document.querySelectorAll("a[href]").forEach(function (a) {
       var href = a.getAttribute("href");
-      if (!/^[a-z0-9-]+\.html/i.test(href)) return;
+      if (!/^\/?[a-z0-9-]+\.html/i.test(href)) return;
       var parts = href.split("#");
       var path = parts[0].split("?")[0];
       var hash = parts[1] ? "#" + parts[1] : "";
@@ -155,6 +146,10 @@
         if (e.key === "Escape" && nav.classList.contains("is-open")) closeMenu(true);
       });
       nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { closeMenu(false); }); });
+      // Close the menu when keyboard focus leaves it, so Tab never lands in hidden content.
+      nav.addEventListener("focusout", function (e) {
+        if (nav.classList.contains("is-open") && e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== toggle) closeMenu(false);
+      });
       window.addEventListener("resize", function () { if (window.innerWidth > 860) closeMenu(false); });
     }
 
@@ -222,13 +217,17 @@
     var idx = 0, timer = null;
     function roles() { return Array.prototype.map.call(source, function (el) { return el.textContent; }); }
     function show(text) { target.textContent = text; }
+    // Types each role once, then stops on the first one (WCAG 2.2.2: no endless motion).
     function typeCycle() {
       var list = roles(), word = list[idx % list.length], i = 0, deleting = false;
       window.clearTimeout(timer);
       (function tick() {
         if (!deleting) {
           i++; show(word.slice(0, i));
-          if (i >= word.length) { deleting = true; timer = window.setTimeout(tick, 2200); return; }
+          if (i >= word.length) {
+            if (idx >= list.length) return;            // full cycle done: rest on role 1
+            deleting = true; timer = window.setTimeout(tick, 2200); return;
+          }
           timer = window.setTimeout(tick, 55);
         } else {
           i--; show(word.slice(0, i));

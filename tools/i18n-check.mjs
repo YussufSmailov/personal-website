@@ -14,6 +14,8 @@ const LANGS = ["kk", "ru", "it"];
 // Proper names / codes that are legitimately identical in every language.
 const SAME_OK = new Set(["exp.h2Tag", "home.chip3", "edu.s9", "exp.h2Title", "prj.p1Tag", "home.chip1", "ui.menu", "nav.home", "ui.brandLabel", "exp.f1Title", "prj.g4b"]);
 
+// Keys that may legitimately be empty in some languages (e.g. the ordinal suffix "rd" → "" in Russian).
+const EMPTY_OK = new Set(["home.stat1Suffix"]);
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const en = {};
 const usage = {};
@@ -43,7 +45,7 @@ for (const lang of LANGS) {
   const missing = Object.keys(en).filter((k) => !(k in dict));
   const extra = Object.keys(dict).filter((k) => !(k in en));
   const same = Object.keys(en).filter((k) => dict[k] === en[k] && !SAME_OK.has(k) && /[a-z]{4,}/i.test(en[k]));
-  const empty = Object.keys(dict).filter((k) => !String(dict[k]).trim());
+  const empty = Object.keys(dict).filter((k) => !String(dict[k]).trim() && !EMPTY_OK.has(k));
   console.log(`\n[${lang}] ${Object.keys(dict).length} keys — missing ${missing.length}, extra ${extra.length}, identical-to-English ${same.length}, empty ${empty.length}`);
   if (missing.length) { failed = true; console.log("  missing:", missing.join(", ")); }
   if (extra.length) console.log("  extra (unused):", extra.join(", "));

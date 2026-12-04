@@ -32,5 +32,6 @@ AddCharset UTF-8 .html .css .js
   ExpiresActive On
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
   ExpiresByType image/svg+xml "access plus 30 days"
 </IfModule>
