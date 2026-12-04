@@ -1,0 +1,28 @@
+%% Component diagram — static architecture (Mermaid flowchart used as component view)
+flowchart LR
+  subgraph Dev["Developer machine / GitHub"]
+    SRC["src/pages/*.html<br/>page content (English)"]
+    BUILD["tools/build.mjs<br/>layout generator"]
+    CHECK["tools/i18n-check.mjs<br/>translation checker"]
+    TESTS["tests/*.mjs<br/>Puppeteer + axe + html-validate"]
+    SRC --> BUILD
+  end
+  subgraph Site["site/ — deployed to InfinityFree htdocs"]
+    HTML["7 static HTML pages"]
+    CSS["assets/css/style.css<br/>tokens · layout · motion"]
+    BOOT["assets/js/boot.js<br/>language + theme detection"]
+    MAIN["assets/js/main.js<br/>i18n engine · menu · animations"]
+    DICT["assets/i18n/kk.js · ru.js · it.js<br/>dictionaries"]
+    HT[".htaccess<br/>HTTPS · CSP · 404"]
+  end
+  BUILD --> HTML
+  CHECK -. verifies .-> DICT
+  CHECK -. extracts EN from .-> HTML
+  TESTS -. test .-> Site
+  HTML --> CSS
+  HTML --> BOOT
+  HTML --> MAIN
+  BOOT -->|loads on demand| DICT
+  MAIN -->|reads| DICT
+  GF[("Google Fonts CDN")] --> HTML
+  Browser(["Visitor's browser"]) -->|HTTPS| HT --> HTML

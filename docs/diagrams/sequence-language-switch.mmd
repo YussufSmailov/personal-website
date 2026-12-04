@@ -1,0 +1,29 @@
+%% Sequence diagram — visitor switches language (Mermaid)
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant B as Browser
+  participant Boot as boot.js (head)
+  participant Main as main.js
+  participant S as Web server (InfinityFree)
+  participant LS as localStorage
+  V->>B: Open /education.html
+  B->>S: GET education.html
+  S-->>B: HTML (English text + data-i18n keys)
+  B->>Boot: run synchronously
+  Boot->>LS: read ys-lang / ys-theme
+  LS-->>Boot: "ru", "dark"
+  Boot->>B: set html[lang=ru], data-theme=dark, hide main (i18n-loading)
+  Boot->>S: GET assets/i18n/ru.js
+  S-->>Boot: window.I18N.ru = {...}
+  B->>Main: DOMContentLoaded
+  Main->>Main: captureOriginals() (English from DOM)
+  Main->>B: applyLanguage("ru") — text, attributes, title, meta
+  Main->>B: show main, start animations
+  V->>Main: click "ҚАЗ"
+  Main->>S: GET assets/i18n/kk.js (first time only)
+  S-->>Main: window.I18N.kk = {...}
+  Main->>LS: set ys-lang = kk
+  Main->>B: history.replaceState(?lang=kk)
+  Main->>B: applyLanguage("kk"), update links with ?lang=kk
+  Main-->>V: page in Kazakh + aria-live "Тіл қазақ тіліне ауыстырылды"

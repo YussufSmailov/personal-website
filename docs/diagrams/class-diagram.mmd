@@ -1,0 +1,46 @@
+%% Class diagram — logical modules of the front-end JavaScript (Mermaid)
+classDiagram
+  class Boot {
+    +SUPPORTED: string[]
+    +detectLanguage() string
+    +detectTheme() string
+    +loadDict(code) Promise~bool~
+    -safeGet(key)
+    -safeSet(key, value)
+  }
+  class I18nEngine {
+    -originals: Map
+    -currentLang: string
+    +captureOriginals()
+    +lookup(key) string
+    +t(key) string
+    +applyLanguage()
+    +setLanguage(code)
+    -updateInternalLinks()
+  }
+  class Dictionary {
+    <<data>>
+    +lang: string
+    +entries: Map~key, text~
+  }
+  class Header {
+    +initHeader()
+    -toggleMenu()
+    -closeMenu(returnFocus)
+    -toggleTheme()
+  }
+  class Motion {
+    +initReveal()
+    +initCounters()
+    +initRoles()
+    -reduceMotion: bool
+  }
+  class Announcer {
+    +announce(message)
+  }
+  Boot ..> Dictionary : loads
+  I18nEngine --> Dictionary : reads 0..3
+  I18nEngine ..> Boot : uses loadDict
+  Header --> I18nEngine : language buttons call setLanguage
+  I18nEngine --> Announcer : "ui.langChanged"
+  Motion ..> I18nEngine : listens to ys:lang event

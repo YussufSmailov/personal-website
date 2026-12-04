@@ -1,0 +1,17 @@
+%% Sitemap — Yussuf Smailov personal website (Mermaid)
+flowchart TD
+  H["Home<br/>index.html"]:::main
+  H --> E["Education<br/>education.html"]
+  H --> X["Experience<br/>experience.html"]
+  H --> P["Projects<br/>projects.html"]
+  H --> F["Future<br/>future.html"]
+  H --> C["Contact<br/>contact.html"]
+  C --> PR["#privacy<br/>Privacy statement"]
+  P -. external .-> GH[("GitHub repository")]
+  C -. external .-> GH
+  NF["404.html<br/>(any unknown URL)"] --> H
+  subgraph EveryPage["On every page"]
+    direction LR
+    N["Header navigation"] --- L["Language switch EN · ҚАЗ · РУС · ITA"] --- T["Theme toggle"] --- FT["Footer links"]
+  end
+  classDef main fill:#10141f,color:#fff,stroke:#d9a441,stroke-width:2px

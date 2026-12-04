@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Low-fidelity wireframes — Yussuf Smailov website</title>
+<style>
+  body { font: 13px/1.4 "Comic Sans MS", "Chalkboard SE", "Segoe Print", sans-serif; background: #fff; color: #333; margin: 24px; }
+  h1 { font-size: 18px; margin: 0 0 4px; } p.note { margin: 0 0 18px; color: #777; }
+  .row { display: flex; gap: 36px; align-items: flex-start; margin-bottom: 40px; }
+  .frame { border: 2px solid #333; border-radius: 6px; padding: 10px; background: #fafafa; }
+  .desk { width: 760px; } .mob { width: 250px; }
+  .label { font-weight: 700; margin-bottom: 8px; }
+  .b { border: 1.5px dashed #555; border-radius: 4px; padding: 6px; margin: 6px 0; background: #fff; text-align: center; }
+  .x { background: repeating-linear-gradient(45deg, #fff, #fff 6px, #eee 6px, #eee 12px); }
+  .flex { display: flex; gap: 8px; } .flex > * { flex: 1; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; }
+  .pill { display: inline-block; border: 1.5px solid #555; border-radius: 12px; padding: 1px 8px; margin: 0 2px; font-size: 11px; }
+  .t { height: 8px; background: #bbb; border-radius: 4px; margin: 5px 0; } .t.s { width: 60%; } .t.m { width: 80%; }
+  .big { font-size: 22px; font-weight: 700; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Low-fidelity wireframes (Checkpoint #02)</h1>
+<p class="note">Boxes = content blocks, hatched = illustration. Drawn before implementation; final visual design may differ in detail.</p>
+
+<div class="row">
+  <div class="frame desk">
+    <div class="label">Desktop ≥ 860 px — Home</div>
+    <div class="b hdr"><span>[YS] Yussuf Smailov</span><span>Home · Education · Experience · Projects · Future · Contact</span><span><span class="pill">EN</span><span class="pill">ҚАЗ</span><span class="pill">РУС</span><span class="pill">ITA</span> ◐</span></div>
+    <div class="flex">
+      <div class="b" style="flex:1.3;text-align:left">Hello, my name is<div class="big">YUSSUF<br>SMAILOV</div>I am a <u>rotating role…</u><div class="t"></div><div class="t m"></div><div class="flex" style="width:60%"><div class="b">Explore my path →</div><div class="b">Get in touch</div></div>📍 Almaty · 🎓 KBTU · 📖 Tutor</div>
+      <div class="b x" style="height:210px;border-radius:50%;">monogram + mountains<br>(floating chips)</div>
+    </div>
+    <div class="flex"><div class="b">3rd<br>year</div><div class="b">120+<br>students</div><div class="b">9<br>courses</div><div class="b">4<br>languages</div></div>
+    <div class="flex"><div class="b" style="text-align:left">ABOUT ME<br><b>Two passions…</b><br>“quote”</div><div class="b" style="text-align:left"><div class="t"></div><div class="t"></div><div class="t m"></div><div class="t"></div><div class="t s"></div></div></div>
+    <div class="b" style="text-align:left">TIMELINE<br>2006 ●— Born in Almaty<br>2024 ●— School 113 · Altyn Belgi<br>2024 ●— KBTU<br>2025 ●— Tutor<br>2026 ●— Third year</div>
+    <div class="flex"><div class="b">Studying</div><div class="b">Teaching</div><div class="b">Building</div></div>
+    <div class="b" style="background:#ddd">CTA band: Let's build something together [Write to me →]</div>
+    <div class="b">Footer: about · pages · elsewhere · ©</div>
+  </div>
+
+  <div class="frame mob">
+    <div class="label">Mobile 375 px — Home</div>
+    <div class="b hdr"><span>[YS]</span><span>☰</span></div>
+    <div class="b x" style="height:120px;border-radius:50%">monogram</div>
+    <div class="b" style="text-align:left">Hello…<div class="big">YUSSUF SMAILOV</div>role…<div class="t"></div><div class="t m"></div><div class="b">Explore my path</div><div class="b">Get in touch</div></div>
+    <div class="flex"><div class="b">3rd</div><div class="b">120+</div></div>
+    <div class="flex"><div class="b">9</div><div class="b">4</div></div>
+    <div class="b">About (stacked)</div>
+    <div class="b" style="text-align:left">● 2006<br>● 2024<br>● 2024<br>● 2025<br>● 2026</div>
+    <div class="b">Studying</div><div class="b">Teaching</div><div class="b">Building</div>
+    <div class="b">Footer (1 column)</div>
+  </div>
+
+  <div class="frame mob">
+    <div class="label">Mobile — menu open</div>
+    <div class="b hdr"><span>[YS]</span><span>✕</span></div>
+    <div class="b" style="text-align:left">Home<br>Education<br>Experience<br>Projects<br>Future<br>Contact</div>
+    <div class="b"><span class="pill">EN</span><span class="pill">ҚАЗ</span><span class="pill">РУС</span><span class="pill">ITA</span> ◐</div>
+    <div class="b x" style="height:160px">page content<br>(dimmed below menu)</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="frame desk">
+    <div class="label">Desktop — inner page template (Education / Experience / Projects / Future / Contact)</div>
+    <div class="b hdr"><span>[YS] Yussuf Smailov</span><span>nav (current page highlighted)</span><span>EN ҚАЗ РУС ITA ◐</span></div>
+    <div class="b" style="text-align:left">EYEBROW<div class="big">Page title</div><div class="t m"></div><span style="float:right;font-size:40px;color:#ccc;margin-top:-50px">01</span></div>
+    <div class="flex"><div class="b" style="flex:1.3;background:#ddd;height:120px">Feature card (KBTU: school · major · degree · year)</div><div class="b" style="height:120px">School 113 + medal</div></div>
+    <div class="flex"><div class="b">card</div><div class="b">card</div><div class="b">card</div></div>
+    <div class="flex"><div class="b">card</div><div class="b">card</div><div class="b">card</div></div>
+    <div class="b">Footer</div>
+  </div>
+  <div class="frame mob">
+    <div class="label">Mobile — inner page</div>
+    <div class="b hdr"><span>[YS]</span><span>☰</span></div>
+    <div class="b" style="text-align:left">EYEBROW<div class="big">Title</div><div class="t"></div></div>
+    <div class="b" style="background:#ddd;height:90px">Feature card</div>
+    <div class="b">card</div><div class="b">card</div><div class="b">card</div>
+    <div class="b">Footer</div>
+  </div>
+</div>
+</body>
+</html>

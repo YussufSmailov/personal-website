@@ -19,14 +19,14 @@ A fast, original, four-language (English, Kazakh, Russian, Italian) personal web
 
 ## 3. Scope
 
-**In scope:** Home, Education, Experience (teaching, achievements, extracurricular, hobbies), Projects & skills, Future plans, Contact + privacy statement, custom 404 page; language switcher (EN/KK/RU/IT) on every page; light/dark theme; animations that respect reduced-motion; PHP contact form with server-side validation; deployment on InfinityFree with HTTPS.
+**In scope:** Home, Education, Experience (teaching, achievements, extracurricular, hobbies), Projects & skills, Future plans, Contact links + privacy statement, custom 404 page; language switcher (EN/KK/RU/IT) on every page; light/dark theme; animations that respect reduced-motion; deployment on InfinityFree with HTTPS. The site is **fully static** (decision of the author at Checkpoint #01 — see iteration log).
 
-**Out of scope / exclusions:** user accounts and authentication (no private area is needed, so no login page is shipped — a cosmetic login would earn no credit and add risk); blog/CMS; analytics/trackers; payment; publishing grades, GPA, documents, phone number, home address, date of birth; photos of other people; club/brand logos.
+**Out of scope / exclusions:** any back end (PHP, database), contact forms that store data, user accounts and authentication (no private area is needed, so no login page is shipped — a cosmetic login would earn no credit and add risk); blog/CMS; analytics/trackers; payment; publishing grades, GPA, documents, phone number, home address, date of birth; photos of other people; club/brand logos.
 
 ## 4. Constraints
 
-- C-01 Hosting: InfinityFree free plan + free subdomain only (no purchases). PHP available, `mail()` unavailable, no Node runtime.
-- C-02 No build step: plain HTML5, CSS3, vanilla JavaScript, PHP 8 — files are uploaded as-is through File Manager/FTP.
+- C-01 Hosting: InfinityFree free plan + free subdomain only (no purchases). No Node runtime; `mail()` unavailable.
+- C-02 Static only: plain HTML5, CSS3 and vanilla JavaScript uploaded as-is through File Manager/FTP; no server-side code (author's decision).
 - C-03 Deadline: 06 Dec 2026 23:59:59.
 - C-04 Individual work; all text must be truthful and approved by the author.
 - C-05 Free tooling only (Claude Code within existing plan, GitHub free).
@@ -39,7 +39,7 @@ A fast, original, four-language (English, Kazakh, Russian, Italian) personal web
 | R-02 | InfinityFree outage / IP unreachable / SSL provisioning delay | M | H | Keep a zipped release + Git backup; static pages work without PHP |
 | R-03 | Oversharing personal data | M | H | Content classification table (T2); no DOB, GPA, phone, address |
 | R-04 | AI generates fabricated achievements | M | H | Every claim traced to the author's brief; review checklist |
-| R-05 | Contact form spam | H | L | Honeypot, timing check, per-session rate limit, length limits |
+| R-05 | Visitors cannot reach the author without a form | M | L | Professional links (GitHub) on Contact page and in every footer |
 | R-06 | Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) not rendered by font | L | M | Fonts with Cyrillic-Extended subset; UTF-8 everywhere; tested on deployed site |
 
 ## 6. Functional requirements
@@ -55,7 +55,7 @@ A fast, original, four-language (English, Kazakh, Russian, Italian) personal web
 | FR-07 | The Experience page shall present tutoring work, achievements, extracurricular activities and hobbies (football, food). | Must |
 | FR-08 | The Projects page shall present projects/evidence of skills, linking only to safe public resources. | Must |
 | FR-09 | The Future page shall present career and study plans. | Must |
-| FR-10 | The Contact page shall provide a form (name, email, message) with client-side and server-side validation and translated feedback. | Must |
+| FR-10 | The Contact page shall provide professional contact links (opening in a new tab, announced to screen readers) without exposing a personal email or phone. | Must |
 | FR-11 | The Contact page shall include a short privacy statement. | Must |
 | FR-12 | The visitor shall be able to switch between light and dark themes; the choice is remembered. | Should |
 | FR-13 | Unknown URLs shall show a friendly translated 404 page with a link back home. | Should |
@@ -69,7 +69,7 @@ A fast, original, four-language (English, Kazakh, Russian, Italian) personal web
 | NFR-02 | Usability | Any main page is reachable in ≤ 1 click from any other; language switch in ≤ 2 clicks on mobile. |
 | NFR-03 | Accessibility | WCAG 2.1 AA intent: semantic landmarks, skip link, alt text, visible focus, keyboard-operable menu, contrast ≥ 4.5:1, `prefers-reduced-motion` honoured; 0 critical axe-core violations. |
 | NFR-04 | Privacy | No date of birth, GPA/grades, phone, address, documents or third-party trackers; the author's email address is not printed on the site. |
-| NFR-05 | Security | HTTPS only (redirect), security headers via `.htaccess`, server-side validation and output escaping, honeypot + rate limit, stored messages not web-accessible, no secrets in repository. |
+| NFR-05 | Security | HTTPS only (redirect), security headers incl. strict Content-Security-Policy via `.htaccess`, no inline scripts/styles, no server-side code or data storage (minimal attack surface), no secrets in repository, `rel="noopener noreferrer"` on external links. |
 | NFR-06 | Performance | Total page weight (excluding web fonts) < 300 KB; no framework; Lighthouse performance ≥ 90 on desktop. |
 | NFR-07 | Maintainability | Content separated from presentation: all strings in `assets/i18n/*.js`; one shared CSS and JS file; conventions in AGENTS.md. |
 | NFR-08 | Compatibility / i18n | Works in current Chrome, Safari, Firefox, Edge; UTF-8 and correct `lang` attribute for each language. |
@@ -90,9 +90,9 @@ A fast, original, four-language (English, Kazakh, Russian, Italian) personal web
 **US-04 — Mobile.** As a student browsing on a phone, I want the site to fit my screen so that I can read it comfortably.
 - AC-06 Given a 375 px wide screen, When I open any page, Then there is no horizontal scroll and the menu button opens an accessible menu containing navigation and the language selector.
 
-**US-05 — Contact.** As a visitor, I want to send a message without seeing the author's personal email so that contact is easy and private.
-- AC-07 Given I submit the form with an empty name or invalid email, When I press Send, Then I see a translated error next to the field and nothing is sent.
-- AC-08 Given I submit valid data, When the server accepts it, Then I see a translated success message; the message is stored in a non-public location.
+**US-05 — Contact.** As a recruiter, I want a clear way to contact the author so that I can offer an internship.
+- AC-07 Given I open Contact in any language, When the page loads, Then professional links and a privacy statement are visible and fully translated.
+- AC-08 Given I activate an external link, When it opens, Then it opens in a new tab with `rel="noopener noreferrer"` and screen readers announce "opens in a new tab".
 
 **US-06 — Accessibility.** As a keyboard or screen-reader user, I want to use the site without a mouse so that I get the same information.
 - AC-09 Given I press Tab on page load, When the skip link appears and I activate it, Then focus moves to the main content; all interactive elements have visible focus.
@@ -112,7 +112,7 @@ A fast, original, four-language (English, Kazakh, Russian, Italian) personal web
 | 2 | i18n engine + EN/RU/KK/IT dictionaries | US-01, FR-03–FR-05 | It-1 |
 | 3 | Education, Experience, Future, Projects content | US-03, FR-06–FR-09 | It-1 |
 | 4 | Responsive layout + mobile menu | US-04, NFR-01 | It-1 |
-| 5 | Contact form (client + PHP) + privacy statement | US-05, US-07, FR-10, FR-11 | It-2 |
+| 5 | Contact links + privacy statement | US-05, US-07, FR-10, FR-11 | It-2 |
 | 6 | Accessibility hardening, reduced motion | US-06, NFR-03 | It-2 |
 | 7 | Theme toggle, timeline, animations | US-08, FR-12, FR-14 | It-2 |
 | 8 | Security headers, HTTPS redirect, deployment | NFR-05, T8 | It-2 |
