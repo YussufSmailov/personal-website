@@ -59,9 +59,16 @@ Protocol (≈ 10 minutes, on the deployed site, participant's own phone):
 
 | Participant | Device / browser | Tasks completed | Time | Problems observed | Correction |
 |---|---|---|---|---|---|
-| P1 — *(to be filled in by the author after the session)* | | / 5 | | | |
+| P1 — a friend of the author (not involved in the project), 6 Dec 2026 | Windows 11 laptop, Microsoft Edge, live site https://yussufsmailov.free.nf | **5 / 5** | ≈ 3 min (00:53–00:56 by the screenshot clocks) | **Participant's comment:** "it was not immediately clear how I can contact you". **Observer note:** in Kazakh, the course title "Математикалық талдау 1" wraps so that "1" stands alone on the next line | Planned for the next iteration (not deployed before submission, by the author's decision): DEF-11 — a prominent "Write to me" button on the Contact page with 3-step instructions; DEF-12 — non-breaking space between a course name and its number |
 
-> The participant session must be carried out by the author in person; results are recorded here before submission. No AI was used to invent participant feedback.
+Task results for P1 (evidence: screenshots 21–25 in the launch evidence):
+1. Switched the site to Kazakh (ҚАЗ) on the home page — **done** (screenshot 21).
+2. Found the completed subjects on Education — **done** (screenshot 22).
+3. Found the future plans (roadmap) on Future — **done** (screenshot 24).
+4. Found how to contact the author — **done, but with hesitation** (screenshot 25; see comment).
+5. Switched to dark mode and opened Experience — **done** (screenshot 23).
+
+> The session was carried out by the author with a real participant; the comment above is the participant's own feedback as reported by the author. No AI was used to invent participant feedback.
 
 ## 4. Deployed-site checks (InfinityFree, HTTPS)
 

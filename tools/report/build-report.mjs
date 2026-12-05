@@ -22,6 +22,11 @@ const deployShots = [
   ["18-infinityfree-dashboard", "Launch evidence — InfinityFree dashboard: domain yussufsmailov.free.nf, directory htdocs, account if0_43614513, created 2026-12-04 (author's screenshot)", "half"],
   ["19-deployed-https-chrome-kk", "Launch evidence — live site in desktop Chrome with the https:// address bar, Kazakh version (author's screenshot)", "half"],
   ["20-deployed-iphone-safari", "Launch evidence — live site on the author's iPhone in Safari (WebKit), dark theme (author's screenshot, D-07)", "phone"],
+  ["21-usertest-p1-home-kk-edge", "User test P1 — task 1: site switched to Kazakh (Microsoft Edge on Windows 11)", "half"],
+  ["22-usertest-p1-subjects-kk", "User test P1 — task 2: completed subjects found (observer note DEF-12: \"1\" wraps to its own line)", "half"],
+  ["24-usertest-p1-future-kk", "User test P1 — task 3: future plans / roadmap found", "half"],
+  ["25-usertest-p1-contact-kk", "User test P1 — task 4: contact found, but not immediately (participant's comment, DEF-11)", "half"],
+  ["23-usertest-p1-experience-dark", "User test P1 — task 5: dark theme + Experience page", "half"],
 ].filter(([n]) => existsSync(join(ROOT, `docs/screenshots/${n}.png`)));
 
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>01 Report — Smailov Yussuf — TSIS #01</title>
