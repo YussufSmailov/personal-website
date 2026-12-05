@@ -33,8 +33,8 @@ const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm; }
 body { font: 10.5pt/1.5 "Helvetica Neue", Arial, sans-serif; color: #000; }
-/* Black-and-white report: all images and diagrams in grayscale */
-img, .diagram svg { filter: grayscale(1); }
+/* Black-and-white report; screenshots keep their colours, diagrams are grayscale */
+.diagram svg { filter: grayscale(1); }
 a { color: #000; }
 h1 { font-size: 17pt; margin: 0 0 8px; padding-top: 6px; border-top: 3px solid #000; page-break-before: always; }
 h2 { font-size: 13pt; margin: 18px 0 6px; } h3 { font-size: 11pt; margin: 14px 0 4px; }
