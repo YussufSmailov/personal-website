@@ -7,7 +7,7 @@
 | Public URL | **https://yussufsmailov.free.nf** (free InfinityFree subdomain) |
 | Upload method | InfinityFree File Manager → `htdocs/` (contents of `site/`, including `.htaccess`) |
 | HTTPS | Free SSL certificate issued through the InfinityFree dashboard ("SSL Certificates"); `.htaccess` redirects HTTP → HTTPS |
-| Release | Git tag **`v1.0.0`**, archived as `02_Source.zip`; final commit identifier in `04_Demo.txt` |
+| Release | Git tag **`v1.0.0`** in the public GitHub repository (submitted as the source link); final commit identifier in `04_Demo.txt` |
 | Launch date | 4 December 2026 (first deployment), redeployed the same day with fix DEF-10 |
 | Repository | https://github.com/YussufSmailov/personal-website |
 

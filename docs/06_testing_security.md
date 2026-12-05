@@ -97,5 +97,5 @@ Details: `docs/evidence/deployed-checks.md`.
 | Private data | TC-15 scans the site **and the whole repository** for the author's private values (kept in an untracked local file) |
 | Authentication | Not used (no private area). A cosmetic login page was deliberately not built |
 | Graceful failure | Missing dictionary → English (TC-13); blocked storage → still works (TC-14); no JS → full English site (TC-20); unknown URL → 404 page |
-| Backup of source files | Git history on GitHub (`github.com/YussufSmailov/personal-website`), tagged release, plus `02_Source.zip` in the submission |
+| Backup of source files | Git history on GitHub (`github.com/YussufSmailov/personal-website`), tagged releases `v1.0.0` / `v1.0.1`, plus a local working copy |
 | Supply chain | Zero runtime dependencies; dev dependencies pinned to exact versions in `package.json` and `package-lock.json` |

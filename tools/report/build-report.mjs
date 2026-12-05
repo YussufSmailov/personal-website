@@ -32,12 +32,15 @@ const deployShots = [
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>01 Report — Smailov Yussuf — TSIS #01</title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm; }
-body { font: 10.5pt/1.5 "Helvetica Neue", Arial, sans-serif; color: #14161f; }
-h1 { font-size: 17pt; margin: 0 0 8px; padding-top: 6px; border-top: 4px solid #d9a441; page-break-before: always; }
+body { font: 10.5pt/1.5 "Helvetica Neue", Arial, sans-serif; color: #000; }
+/* Black-and-white report: all images and diagrams in grayscale */
+img, .diagram svg { filter: grayscale(1); }
+a { color: #000; }
+h1 { font-size: 17pt; margin: 0 0 8px; padding-top: 6px; border-top: 3px solid #000; page-break-before: always; }
 h2 { font-size: 13pt; margin: 18px 0 6px; } h3 { font-size: 11pt; margin: 14px 0 4px; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 8.8pt; page-break-inside: auto; }
-tr { page-break-inside: avoid; } td, th { border: 1px solid #c9c4b8; padding: 4px 6px; vertical-align: top; text-align: left; }
-th { background: #f3efe6; } code { font: 8.6pt Menlo, monospace; background: #f4f4f4; padding: 0 3px; border-radius: 3px; }
+tr { page-break-inside: avoid; } td, th { border: 1px solid #999; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #e6e6e6; } code { font: 8.6pt Menlo, monospace; background: #f4f4f4; padding: 0 3px; border-radius: 3px; }
 pre { white-space: pre-wrap; font: 8.4pt/1.35 Menlo, monospace; background: #f6f6f6; padding: 8px; border-radius: 6px; }
 pre.mermaid { background: none; text-align: center; }
 figure { margin: 10px 0 14px; text-align: center; page-break-inside: avoid; }
@@ -47,7 +50,7 @@ figcaption { font-size: 8.6pt; color: #555; margin-top: 4px; }
 .row { display: flex; gap: 10px; align-items: flex-start; } .row figure { flex: 1; }
 .cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
 .cover h1 { border: 0; font-size: 30pt; page-break-before: avoid; } .muted { color: #555; }
-.toc li { margin: 3px 0; } blockquote { border-left: 3px solid #d9a441; margin: 8px 0; padding: 2px 12px; color: #444; }
+.toc li { margin: 3px 0; } blockquote { border-left: 3px solid #000; margin: 8px 0; padding: 2px 12px; color: #444; }
 .diagram svg { max-width: 100% !important; max-height: 200mm; }
 </style></head><body>
 <section class="cover">
@@ -60,7 +63,7 @@ figcaption { font-size: 8.6pt; color: #555; margin-top: 4px; }
     <tr><th>Repository</th><td>https://github.com/YussufSmailov/personal-website</td></tr>
     <tr><th>Vibe-coding platform</th><td>Claude Code (Anthropic) desktop app · model Claude Opus 5.5</td></tr>
     <tr><th>Languages</th><td>English · Қазақша · Русский · Italiano</td></tr>
-    <tr><th>Submission package</th><td>01_Report.pdf · 02_Source.zip + repository link · 03_AI_Evidence.pdf · 04_Demo.txt</td></tr>
+    <tr><th>Submission package</th><td>01_Report.pdf · 02 Source: GitHub repository link · 03_AI_Evidence.pdf · 04_Demo.txt</td></tr>
   </table>
   <ol class="toc">
     <li>Iteration log and checkpoints</li><li>T1 Requirements baseline and Agile plan</li><li>T2 Content, privacy and ethical review</li>
