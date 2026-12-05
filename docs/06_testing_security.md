@@ -32,7 +32,7 @@ Automated suite: `tests/run-tests.mjs` (Puppeteer-core driving Google Chrome, ax
 | Links | TC-07 |
 | Forms | **Not applicable** — the site has no forms by design decision D-01 (static site, author's decision). Interactive controls (language buttons, theme toggle, menu) are tested in TC-02, TC-06, TC-11 instead. |
 | Accessibility | TC-08, TC-09, TC-10 |
-| Browser compatibility | Chrome (automated, all tests), Safari (manual M-05), mobile emulation (TC-05/06) |
+| Browser compatibility | Chrome (automated, all tests), Safari on iPhone (manual M-05), mobile emulation (TC-05/06) |
 | Error handling | TC-13 (dictionary fails), TC-14 (storage blocked), TC-12 (404), TC-20 (no JavaScript) |
 | Deployed-site checks | D-01 … D-06 (§4), run against the public HTTPS URL |
 | Security / privacy | TC-15, TC-16 |
@@ -45,7 +45,7 @@ Automated suite: `tests/run-tests.mjs` (Puppeteer-core driving Google Chrome, ax
 | M-02 | Read-through of Kazakh, Russian, Italian texts by an independent AI translation reviewer | 14 must-fix items found and fixed (see `07_ai_workflow_review.md`) |
 | M-03 | Content truthfulness check against the author's brief | PASS after review items R-3, R-4 |
 | M-04 | Keyboard-only walk-through (Tab, Enter, Escape) on desktop and mobile widths | PASS after DEF-03 |
-| M-05 | Safari (macOS) and a real phone: home page and Kazakh text on the deployed site | performed by the author (D-07); screenshots in the launch evidence |
+| M-05 | Safari on a real phone (iPhone) and desktop Chrome on the deployed site | **PASS** — performed by the author (D-07); screenshots in the launch evidence |
 
 ## 3. Manual user testing with another person
 
@@ -73,7 +73,7 @@ Protocol (≈ 10 minutes, on the deployed site, participant's own phone):
 | D-04 | Unknown URL → custom 404 page | `/no-such-page`, `/deep/no/such/page.html` | **PASS** (HTTP 404 + translated page) |
 | D-05 | Mobile layout (375 px) in the hosted environment | 24 page/language combinations | **PASS after DEF-10** fix and redeploy |
 | D-06 | Security headers / CSP delivered, no CSP violations | response headers + console | **PASS** (HSTS stripped by the host's proxy — documented limitation) |
-| D-07 | Safari and a real phone | manual, by the author | see launch evidence screenshots |
+| D-07 | Safari (iPhone) and desktop Chrome | manual, by the author | **PASS** (screenshots 19, 20) |
 
 Details: `docs/evidence/deployed-checks.md`.
 

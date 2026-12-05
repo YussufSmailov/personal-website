@@ -15,8 +15,14 @@ const img = (f, cap, cls = "") => `<figure class="${cls}"><img src="${pathToFile
 const mermaid = (f, cap) => `<figure class="diagram"><pre class="mermaid">${readFileSync(join(ROOT, f), "utf8").replace(/^%%.*\n/gm, "").replace(/</g, "&lt;")}</pre><figcaption>${cap} — source: <code>${f}</code></figcaption></figure>`;
 const demo = existsSync(join(ROOT, "submission/04_Demo.txt")) ? readFileSync(join(ROOT, "submission/04_Demo.txt"), "utf8") : "";
 const deployed = existsSync(join(ROOT, "docs/evidence/deployed-checks.md")) ? md("docs/evidence/deployed-checks.md") : "<p><i>Deployed checks pending.</i></p>";
-const deployShots = ["15-deployed-home-https", "16-deployed-kk-mobile", "17-deployed-404", "18-infinityfree-dashboard", "19-deployed-safari"]
-  .filter((n) => existsSync(join(ROOT, `docs/screenshots/${n}.png`)));
+const deployShots = [
+  ["15-deployed-home-https", "Launch evidence — deployed home page over HTTPS (headless Chrome)", "half"],
+  ["16-deployed-kk-mobile", "Launch evidence — deployed Education page in Kazakh at 375 px (headless Chrome)", "phone"],
+  ["17-deployed-404", "Launch evidence — custom 404 page for an unknown URL on the live site", "half"],
+  ["18-infinityfree-dashboard", "Launch evidence — InfinityFree dashboard: domain yussufsmailov.free.nf, directory htdocs, account if0_43614513, created 2026-12-04 (author's screenshot)", "half"],
+  ["19-deployed-https-chrome-kk", "Launch evidence — live site in desktop Chrome with the https:// address bar, Kazakh version (author's screenshot)", "half"],
+  ["20-deployed-iphone-safari", "Launch evidence — live site on the author's iPhone in Safari (WebKit), dark theme (author's screenshot, D-07)", "phone"],
+].filter(([n]) => existsSync(join(ROOT, `docs/screenshots/${n}.png`)));
 
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>01 Report — Smailov Yussuf — TSIS #01</title>
 <style>
@@ -93,7 +99,7 @@ ${md("docs/evidence/defects.md").replace("<h1>", "<h2>").replace("</h1>", "</h2>
 ${md("docs/07_ai_workflow_review.md")}
 ${md("docs/08_deployment_reflection.md")}
 <h2>Deployed-site checks</h2>${deployed.replace(/<h1>.*?<\/h1>/, "")}
-${deployShots.map((n) => img(`docs/screenshots/${n}.png`, "Launch evidence — " + n.replace(/^\d+-/, "").replace(/-/g, " "), n.includes("mobile") ? "phone" : "half")).join("\n")}
+${deployShots.map(([n, cap, cls]) => img(`docs/screenshots/${n}.png`, cap, cls)).join("\n")}
 ${demo ? `<h2>04_Demo.txt</h2><pre>${demo.replace(/</g, "&lt;")}</pre>` : ""}
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
 <script>mermaid.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "strict" }); mermaid.run().catch((e) => console.log("MERMAID " + (e && e.message || e))).finally(() => { document.body.dataset.ready = "1"; });</script>
