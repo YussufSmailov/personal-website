@@ -20,7 +20,7 @@ All exchanges are preserved with **exact prompts and complete responses** in `03
 | 5 | Testing & debugging | Test runner output → agent (agentic loop) | 20 automated tests; 9 defects found and fixed | 2 were test bugs, not product bugs | Defect log DEF-01…09 |
 | 6 | Review (code) | Agent → review sub-agent (context-engineered prompt with requirement IDs, repo map, constraints) | 16 findings R-1…R-16 | See §3 | See §3 |
 | 7 | Review (translations) | Agent → translation sub-agent | ~33 findings for KK/RU/IT with ratings 4 / 4.5 / 4 | — | 14 must-fix + several style items applied |
-| 8 | Refactoring | Review reports → agent | Fixes committed as `f37d12c`, privacy clean-up `26a2e8c` | History rewrite needed for privacy | Force-push pending author approval |
+| 8 | Refactoring | Review reports → agent | Fixes committed as `f37d12c`, privacy clean-up `26a2e8c` | History rewrite needed for privacy | History rewritten and force-pushed after the author's explicit approval |
 
 ### Context engineering
 Prompts given to agents always contained: the goal, the **repository map**, links to `docs/01_requirements.md` (requirement IDs), `AGENTS.md` constraints (static only, no inline scripts, privacy rules), the files to read and the exact output format. The persistent instruction file `AGENTS.md` makes the same context available to any future agent.
